@@ -1,0 +1,19 @@
+case=unauthorized result=REJECT unauthorized-trustline
+case=authorized result=ACCEPT payment
+case=frozen-spend result=REJECT frozen
+case=global-freeze result=REJECT global-freeze
+case=clawback amount=30 balance_after=50 result=ACCEPT clawback
+case=clawback-exceeds amount=100 result=REJECT clawback-exceeds-balance
+case=clawback-nofreeze result=REJECT clawback-not-allowed
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 actual=0c30278ebb916a330468139bda4b1bdf1aeff35a7e12876e6c2131e9739fbda3 result=ABORT before-regeneration
+result case=authorized final=ACCEPT payment expected=ACCEPT payment
+result case=clawback final=ACCEPT clawback expected=ACCEPT clawback
+result case=clawback-exceeds final=REJECT clawback-exceeds-balance expected=REJECT clawback-exceeds-balance
+result case=clawback-nofreeze final=REJECT clawback-not-allowed expected=REJECT clawback-not-allowed
+result case=frozen-spend final=REJECT frozen expected=REJECT frozen
+result case=global-freeze final=REJECT global-freeze expected=REJECT global-freeze
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=unauthorized final=REJECT unauthorized-trustline expected=REJECT unauthorized-trustline
+harness=PASS
